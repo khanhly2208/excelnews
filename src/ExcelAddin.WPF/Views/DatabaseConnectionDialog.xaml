@@ -1,0 +1,147 @@
+<Window x:Class="ExcelAddin.WPF.Views.DatabaseConnectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kết nối Database" Height="600" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Kết nối Database" 
+                   FontSize="18" FontWeight="Bold" 
+                   Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <!-- Mock Database Option -->
+        <CheckBox Grid.Row="1" x:Name="UseMockCheckBox" 
+                  Content="Sử dụng Database ảo (Mock) để test" 
+                  Margin="0,0,0,15"
+                  Checked="UseMockCheckBox_Checked" 
+                  Unchecked="UseMockCheckBox_Unchecked"/>
+
+        <!-- Database Configuration -->
+        <GroupBox Grid.Row="2" Header="Thông tin kết nối" Margin="0,0,0,15">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Database Type -->
+                <Label Grid.Row="0" Grid.Column="0" Content="Loại Database:"/>
+                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="DatabaseTypeCombo" 
+                          Margin="0,0,0,10" SelectionChanged="DatabaseTypeCombo_SelectionChanged">
+                    <ComboBoxItem Content="MySQL" Tag="mysql" IsSelected="True"/>
+                    <ComboBoxItem Content="PostgreSQL" Tag="postgresql"/>
+                    <ComboBoxItem Content="SQL Server" Tag="sqlserver"/>
+                    <ComboBoxItem Content="SQLite" Tag="sqlite"/>
+                </ComboBox>
+
+                <!-- Host -->
+                <Label Grid.Row="1" Grid.Column="0" Content="Host:"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="HostTextBox" 
+                         Text="localhost" Margin="0,0,0,10"/>
+
+                <!-- Port -->
+                <Label Grid.Row="2" Grid.Column="0" Content="Port:"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="PortTextBox" 
+                         Text="3306" Margin="0,0,0,10"/>
+
+                <!-- Username -->
+                <Label Grid.Row="3" Grid.Column="0" Content="Tên người dùng:"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="UsernameTextBox" 
+                         Margin="0,0,0,10"/>
+
+                <!-- Password -->
+                <Label Grid.Row="4" Grid.Column="0" Content="Mật khẩu:"/>
+                <PasswordBox Grid.Row="4" Grid.Column="1" x:Name="PasswordBox" 
+                            Margin="0,0,0,10"/>
+
+                <!-- Database Name -->
+                <Label Grid.Row="5" Grid.Column="0" Content="Tên Database:"/>
+                <TextBox Grid.Row="5" Grid.Column="1" x:Name="DatabaseNameTextBox" 
+                         Margin="0,0,0,10"/>
+
+                <!-- Timeout -->
+                <Label Grid.Row="6" Grid.Column="0" Content="Timeout (giây):"/>
+                <TextBox Grid.Row="6" Grid.Column="1" x:Name="TimeoutTextBox" 
+                         Text="30" Margin="0,0,0,10"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Connection String Preview -->
+        <GroupBox Grid.Row="3" Header="Connection String Preview" Margin="0,0,0,15">
+            <TextBox x:Name="ConnectionStringPreview" 
+                     IsReadOnly="True" 
+                     TextWrapping="Wrap" 
+                     Height="60" 
+                     Background="#F5F5F5"
+                     VerticalScrollBarVisibility="Auto"/>
+        </GroupBox>
+
+        <!-- Progress Bar -->
+        <ProgressBar Grid.Row="4" x:Name="ProgressBar" 
+                     Height="20" Margin="0,0,0,15"
+                     IsIndeterminate="True" 
+                     Visibility="Collapsed"/>
+
+        <!-- Status -->
+        <Border Grid.Row="5" x:Name="StatusBorder" 
+                BorderThickness="1" 
+                CornerRadius="5" 
+                Padding="10" 
+                Margin="0,0,0,15"
+                Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="StatusIcon" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Margin="0,0,10,0"/>
+                <TextBlock x:Name="StatusText" 
+                           FontSize="14" 
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="TestConnectionButton" 
+                    Content="Test Kết nối" 
+                    Width="100" Height="35" 
+                    Margin="0,0,10,0"
+                    Click="TestConnectionButton_Click"/>
+            <Button x:Name="ConnectButton" 
+                    Content="Kết nối" 
+                    Width="80" Height="35" 
+                    Margin="0,0,10,0"
+                    IsDefault="True"
+                    Click="ConnectButton_Click"/>
+            <Button x:Name="CancelButton" 
+                    Content="Hủy" 
+                    Width="80" Height="35"
+                    IsCancel="True"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window> 

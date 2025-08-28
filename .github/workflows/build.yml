@@ -1,0 +1,79 @@
+name: Build and Test Excel Add-in
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+        
+    - name: Restore dependencies
+      run: dotnet restore
+      
+    - name: Build solution
+      run: dotnet build --no-restore --configuration Release
+      
+    - name: Run tests
+      run: dotnet test --no-build --configuration Release --verbosity normal
+      
+    - name: Build VBA COM component
+      run: dotnet build src/ExcelAddin.VBA --configuration Release --verbosity minimal
+      
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: excel-addin-build
+        path: |
+          src/ExcelAddin.VBA/bin/Release/net8.0-windows/
+          ExcelAddin_CSharp.xlam
+          SimpleRibbonCallbacks.bas
+          customUI/ribbon.xml
+        retention-days: 30
+
+  release:
+    needs: build
+    runs-on: windows-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+        
+    - name: Create Release Build
+      run: |
+        dotnet publish src/ExcelAddin.VBA -c Release -r win-x64 --self-contained false
+        
+    - name: Create Release Package
+      run: |
+        mkdir release-package
+        copy src\ExcelAddin.VBA\bin\Release\net8.0-windows\*.dll release-package\
+        copy src\ExcelAddin.VBA\bin\Release\net8.0-windows\*.exe release-package\
+        copy ExcelAddin_CSharp.xlam release-package\
+        copy SimpleRibbonCallbacks.bas release-package\
+        copy config.json release-package\
+        copy README.md release-package\
+        copy Setup_Project.bat release-package\
+        
+    - name: Upload Release Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: excel-addin-release
+        path: release-package/
+        retention-days: 90 

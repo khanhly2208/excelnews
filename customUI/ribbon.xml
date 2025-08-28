@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="ExcelAddinCSharp" label="Excel Add-in C#">
+        
+        <!-- DATABASE GROUP - 2 buttons cạnh nhau -->
+        <group id="DatabaseGroup" label="Database">
+          <button id="signin" 
+                  label="Kết nối DB" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Kết nối đến cơ sở dữ liệu"
+                  supertip="Mở Database Connection Dialog để thiết lập kết nối với server database" 
+                  onAction="SimpleRibbonCallbacks.OnSignInClick" />
+          <button id="signout" 
+                  label="Ngắt kết nối DB" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Ngắt kết nối cơ sở dữ liệu"
+                  supertip="Đóng kết nối với cơ sở dữ liệu hiện tại" 
+                  onAction="SimpleRibbonCallbacks.OnSignOutClick" />
+        </group>
+        
+        <!-- TEMPLATE GROUP - Menu + Upload button -->
+        <group id="TemplateGroup" label="Template">
+          <menu id="loadTemplateMenu" 
+                label="Load template" 
+                getImage="SimpleRibbonCallbacks.LoadImage" 
+                size="large"
+                screentip="Tải template dữ liệu"
+                supertip="Tạo sheet mới theo template được tải từ server">
+            <button id="loadTemplate" 
+                    label="Load template" 
+                    screentip="Tải template dữ liệu tổng quát"
+                    supertip="Hiển thị dialog chọn template: Project Info, Design, Cost, Sales, Inventory, Budget, Timeline" 
+                    onAction="SimpleRibbonCallbacks.OnLoadTemplateClick" />
+            <button id="projectInfo" 
+                    label="Thông tin dự án" 
+                    screentip="Template thông tin dự án"
+                    supertip="Tạo sheet với template thông tin chi tiết dự án" 
+                    onAction="SimpleRibbonCallbacks.OnProjectInfoClick" />
+            <button id="projectDesign" 
+                    label="Thông tin thiết kế dự án" 
+                    screentip="Template thiết kế dự án"
+                    supertip="Tạo sheet với template thiết kế và kỹ thuật dự án" 
+                    onAction="SimpleRibbonCallbacks.OnProjectDesignClick" />
+            <button id="projectCost" 
+                    label="Thông tin giá định dự án" 
+                    screentip="Template chi phí dự án"
+                    supertip="Tạo sheet với template tính toán chi phí dự án" 
+                    onAction="SimpleRibbonCallbacks.OnProjectCostClick" />
+          </menu>
+          <button id="uploadAllData" 
+                  label="Upload toàn bộ dữ liệu" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Upload toàn bộ dữ liệu"
+                  supertip="Tải toàn bộ dữ liệu trong sheet hiện tại lên cơ sở dữ liệu" 
+                  onAction="SimpleRibbonCallbacks.OnUploadAllDataClick" />
+        </group>
+        
+        <!-- LOAD DATA GROUP - 2 buttons cạnh nhau -->
+        <group id="LoadDataGroup" label="Load data">
+          <button id="showData" 
+                  label="Xem dữ liệu" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Xem dữ liệu từ database"
+                  supertip="Hiển thị danh sách dữ liệu có thể load từ database" 
+                  onAction="SimpleRibbonCallbacks.OnShowDataClick" />
+          <button id="refreshData" 
+                  label="Làm mới dữ liệu" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Làm mới dữ liệu"
+                  supertip="Cập nhật dữ liệu mới nhất từ database" 
+                  onAction="SimpleRibbonCallbacks.OnRefreshDataClick" />
+        </group>
+        
+        <!-- REPORTS GROUP - 2 buttons cạnh nhau -->
+        <group id="ReportsGroup" label="Báo cáo">
+          <button id="createReport" 
+                  label="Tạo báo cáo" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Tạo báo cáo theo mã chỉ tiêu"
+                  supertip="Tạo báo cáo dựa trên mã chỉ tiêu và công thức định sẵn" 
+                  onAction="SimpleRibbonCallbacks.OnCreateReportClick" />
+          <button id="updateFormula" 
+                  label="Cập nhật công thức" 
+                  getImage="SimpleRibbonCallbacks.LoadImage" 
+                  size="large"
+                  screentip="Cập nhật giá trị theo công thức"
+                  supertip="Cập nhật giá trị các ô có công thức =MA:xxxxx" 
+                  onAction="SimpleRibbonCallbacks.OnUpdateFormulaValuesClick" />
+        </group>
+        
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI> 
